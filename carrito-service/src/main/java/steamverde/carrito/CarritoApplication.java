@@ -7,7 +7,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 @EnableFeignClients
-// CORRECCION: se agrega @EnableDiscoveryClient para registrarse en Eureka
+
 @EnableDiscoveryClient
 public class CarritoApplication {
 	public static void main(String[] args) {

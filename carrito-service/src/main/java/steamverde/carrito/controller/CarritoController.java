@@ -11,11 +11,7 @@ import steamverde.carrito.service.CarritoServiceImpl;
 
 import java.util.List;
 
-/**
- * CORRECCIÓN: El microservicio carrito NO tenía Controller definido.
- * Sin controller, el microservicio no expone ningún endpoint REST,
- * lo que lo hace completamente inoperable (IE 2.1.2 - CRUD no funciona).
- */
+
 @RestController// Define que esta clase funcionará como controlador REST
 @RequestMapping("/api/carrito")// Todas las rutas comenzarán con /api/carrito
 @RequiredArgsConstructor// Lombok genera automáticamente el constructor

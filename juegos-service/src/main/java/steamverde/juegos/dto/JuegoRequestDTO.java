@@ -3,11 +3,7 @@ package steamverde.juegos.dto;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
-/**
- * CORRECCIÓN: Se crea el DTO de entrada para separar la entidad de los datos
- * que llegan del cliente. Antes el controller recibía directamente la entidad
- * Juego, lo cual viola el principio de separación DTO/Entidad exigido por la pauta.
- */
+
 @Data// Genera automáticamente getters, setters, toString, equals y hashCode
 @NoArgsConstructor// Genera un constructor vacío
 @AllArgsConstructor// Genera un constructor con todos los atributos

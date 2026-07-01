@@ -17,7 +17,7 @@ public class Juego {// Entidad que representa un juego dentro de la base de dato
     @GeneratedValue(strategy = GenerationType.IDENTITY)// Genera automáticamente el ID de forma incremental
     private Long id;// ID único del juego
 
-    // CORRECCIÓN: Se agregan validaciones Bean Validation (JSR 380)
+
     // Antes: campo String sin ninguna restricción
     @NotBlank(message = "El nombre es obligatorio")// Valida que el nombre no esté vacío
     @Size(min = 2, max = 255, message = "El nombre debe tener entre 2 y 255 caracteres")// Valida el tamaño del nombre
@@ -27,7 +27,7 @@ public class Juego {// Entidad que representa un juego dentro de la base de dato
     @Size(max = 400, message = "La descripción no puede superar 400 caracteres")// Valida que la descripción no exceda 400 caracteres
     private String descripcion;// Descripción del juego
 
-    // CORRECCIÓN: precio con validación de rango positivo
+
     @NotNull(message = "El precio es obligatorio")  // Valida que el precio no sea nulo
     @DecimalMin(value = "0.0", inclusive = false, message = "El precio debe ser mayor a 0")// Valida que el precio sea mayor a 0
     @Column(nullable = false)// Define la columna como obligatoria

@@ -10,10 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * CORRECCIÓN: GlobalExceptionHandler que faltaba en carrito.
- * Sin esto los errores retornan HTTP 500 sin JSON estructurado (IE 2.3.1).
- */
+
 @Slf4j// Lombok genera automáticamente un logger llamado log
 @ControllerAdvice// Permite manejar excepciones globalmente en toda la aplicación
 public class GlobalExceptionHandler {

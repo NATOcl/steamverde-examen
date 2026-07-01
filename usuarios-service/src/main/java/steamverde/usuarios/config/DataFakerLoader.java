@@ -11,14 +11,6 @@ import steamverde.usuarios.repository.UsuarioRepository;
 
 import java.util.Locale;
 
-/**
- * CORRECCION/MEJORA: Carga datos de prueba automaticamente al iniciar
- * el microservicio usando DataFaker, para no tener que crear usuarios
- * manualmente cada vez que se reinicia la aplicacion.
- *
- * Solo se ejecuta si la tabla usuarios esta vacia, para no duplicar
- * datos en cada arranque.
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor

@@ -18,7 +18,7 @@ public class JuegoController { // Controlador REST encargado de manejar las peti
 
     private final JuegoService juegoService;// Servicio que contiene la lógica de negocio de juegos
 
-    // CORRECCIÓN: Recibe JuegoRequestDTO con @Valid en vez de la entidad directamente
+
     @PostMapping
     public ResponseEntity<Juego> crear(@Valid @RequestBody JuegoRequestDTO dto) {// Recibe y valida los datos enviados desde el cliente
         return ResponseEntity.status(HttpStatus.CREATED).body(juegoService.guardarJuego(dto));// Guarda el juego y retorna código HTTP 201 CREATED

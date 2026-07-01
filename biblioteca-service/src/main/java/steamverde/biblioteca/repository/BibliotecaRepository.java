@@ -11,6 +11,6 @@ public interface BibliotecaRepository extends JpaRepository<BibliotecaItem, Long
 
     List<BibliotecaItem> findByUsuarioId(Long usuarioId);
 
-    // CORRECCIÓN: Necesario para la regla de negocio de duplicados
+
     boolean existsByUsuarioIdAndJuegoId(Long usuarioId, Long juegoId);
 }

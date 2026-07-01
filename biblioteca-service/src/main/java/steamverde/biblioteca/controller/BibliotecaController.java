@@ -16,9 +16,9 @@ import java.util.List;
 @RequiredArgsConstructor// Lombok genera automáticamente el constructor
 public class BibliotecaController {
 
-    private final BibliotecaService bibliotecaService;// Servicio encargado de la lógica de negocio de la biblioteca
+    private final BibliotecaService bibliotecaService;// Servicio encargado de la logica de negocio de la biblioteca
 
-    // CORRECCIÓN: Recibe DTO con @Valid en vez de la entidad directamente
+
     @PostMapping// Maneja peticiones HTTP POST
     public ResponseEntity<BibliotecaItem> agregar(@Valid @RequestBody BibliotecaItemRequestDTO dto) {// Recibe y valida los datos enviados desde el cliente
         return ResponseEntity.status(HttpStatus.CREATED).body(bibliotecaService.agregarJuego(dto));// Agrega el juego a la biblioteca y retorna HTTP 201 CREATED
@@ -29,7 +29,7 @@ public class BibliotecaController {
         return ResponseEntity.ok(bibliotecaService.listarPorUsuario(usuarioId));// Retorna la lista de juegos de la biblioteca del usuario
     }
 
-    // CORRECCIÓN: Se agrega endpoint para verificar si un juego está en la biblioteca
+
     @GetMapping("/usuario/{usuarioId}/juego/{juegoId}")// Maneja peticiones GET con usuarioId y juegoId
     public ResponseEntity<Boolean> tieneJuego(@PathVariable Long usuarioId,// Obtiene el ID del usuario desde la URL
                                               @PathVariable Long juegoId) {// Obtiene el ID del juego desde la URL
