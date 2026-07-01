@@ -1,0 +1,182 @@
+# render.yaml - Configuracion de despliegue SteamVerde en Render
+# Despliega todos los microservicios en Render.com
+services:
+
+  # ==================== EUREKA SERVER ====================
+  - type: web
+    name: steamverde-eureka
+    runtime: docker
+    dockerfilePath: ./eureka-server/Dockerfile
+    dockerContext: ./eureka-server
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8761
+
+  # ==================== GATEWAY SERVICE ====================
+  - type: web
+    name: steamverde-gateway
+    runtime: docker
+    dockerfilePath: ./gateway-service/Dockerfile
+    dockerContext: ./gateway-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8090
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+      - key: JUEGOS_SERVICE_URL
+        value: https://steamverde-juegos.onrender.com
+      - key: CARRITO_SERVICE_URL
+        value: https://steamverde-carrito.onrender.com
+      - key: BIBLIOTECA_SERVICE_URL
+        value: https://steamverde-biblioteca.onrender.com
+      - key: RESENAS_SERVICE_URL
+        value: https://steamverde-resenas.onrender.com
+
+  # ==================== USUARIOS SERVICE ====================
+  - type: web
+    name: steamverde-usuarios
+    runtime: docker
+    dockerfilePath: ./usuarios-service/Dockerfile
+    dockerContext: ./usuarios-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        fromDatabase:
+          name: steamverde-usuarios-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: steamverde-usuarios-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: steamverde-usuarios-db
+          property: password
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: JWT_SECRET
+        generateValue: true
+
+  # ==================== JUEGOS SERVICE ====================
+  - type: web
+    name: steamverde-juegos
+    runtime: docker
+    dockerfilePath: ./juegos-service/Dockerfile
+    dockerContext: ./juegos-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8081
+      - key: DATABASE_URL
+        fromDatabase:
+          name: steamverde-juegos-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: steamverde-juegos-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: steamverde-juegos-db
+          property: password
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+
+  # ==================== BIBLIOTECA SERVICE ====================
+  - type: web
+    name: steamverde-biblioteca
+    runtime: docker
+    dockerfilePath: ./biblioteca-service/Dockerfile
+    dockerContext: ./biblioteca-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8084
+      - key: DATABASE_URL
+        fromDatabase:
+          name: steamverde-biblioteca-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: steamverde-biblioteca-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: steamverde-biblioteca-db
+          property: password
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+  # ==================== CARRITO SERVICE ====================
+  - type: web
+    name: steamverde-carrito
+    runtime: docker
+    dockerfilePath: ./carrito-service/Dockerfile
+    dockerContext: ./carrito-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8083
+      - key: DATABASE_URL
+        fromDatabase:
+          name: steamverde-carrito-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: steamverde-carrito-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: steamverde-carrito-db
+          property: password
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+  # ==================== RESENAS SERVICE ====================
+  - type: web
+    name: steamverde-resenas
+    runtime: docker
+    dockerfilePath: ./resenas-service/Dockerfile
+    dockerContext: ./resenas-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8085
+      - key: DATABASE_URL
+        fromDatabase:
+          name: steamverde-resenas-db
+          property: connectionString
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: steamverde-resenas-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: steamverde-resenas-db
+          property: password
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+databases:
+  - name: steamverde-usuarios-db
+    plan: free
+  - name: steamverde-juegos-db
+    plan: free
+  - name: steamverde-biblioteca-db
+    plan: free
+  - name: steamverde-carrito-db
+    plan: free
+  - name: steamverde-resenas-db
+    plan: free

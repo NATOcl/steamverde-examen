@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS biblioteca_items (
+   id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   usuario_id BIGINT NOT NULL,
+   juego_id BIGINT NOT NULL,
+   fecha_adquisicion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

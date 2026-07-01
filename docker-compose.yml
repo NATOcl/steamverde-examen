@@ -1,0 +1,231 @@
+services:
+
+  # ==================== BASE DE DATOS ====================
+  mysql:
+    image: mysql:8.4
+    container_name: steamverde-mysql
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=steam_verde
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ==================== EUREKA SERVER ====================
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ==================== GATEWAY SERVICE ====================
+  gateway-service:
+    build: ./gateway-service
+    ports:
+      - "8090:8090"
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - USUARIOS_SERVICE_URL=lb://usuarios-service
+      - JUEGOS_SERVICE_URL=lb://juegos-service
+      - CARRITO_SERVICE_URL=lb://carrito-service
+      - BIBLIOTECA_SERVICE_URL=lb://biblioteca-service
+      - RESENAS_SERVICE_URL=lb://resenas-service
+
+  # ==================== USUARIOS SERVICE ====================
+  usuarios-service:
+    build: ./usuarios-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+
+  # ==================== JUEGOS SERVICE ====================
+  juegos-service:
+    build: ./juegos-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+
+  # ==================== CARRITO SERVICE ====================
+  carrito-service:
+    build: ./carrito-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== BIBLIOTECA SERVICE ====================
+  biblioteca-service:
+    build: ./biblioteca-service
+    ports:
+      - "8084:8084"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== RESENAS SERVICE ====================
+  resenas-service:
+    build: ./resenas-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== BLOQUEADOS SERVICE ====================
+  bloqueados-service:
+    build: ./bloqueados-service
+    ports:
+      - "8086:8086"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== RESTRINGIDOS SERVICE ====================
+  restringidos-service:
+    build: ./restringidos-service
+    ports:
+      - "8087:8087"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== FAVORITO SERVICE ====================
+  favorito-service:
+    build: ./favorito-service
+    ports:
+      - "8088:8088"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== DESEADO SERVICE ====================
+  deseado-service:
+    build: ./deseado-service
+    ports:
+      - "8089:8089"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+  # ==================== AMIGOS SERVICE ====================
+  amigos-service:
+    build: ./amigos-service
+    ports:
+      - "8091:8091"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      usuarios-service:
+        condition: service_started
+    environment:
+      - EUREKA_URL=http://eureka-server:8761/eureka/
+      - DATABASE_URL=jdbc:mysql://mysql:3306/steam_verde?serverTimezone=UTC
+      - DATABASE_USERNAME=root
+      - DATABASE_PASSWORD=root
+      - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+
+volumes:
+  mysql_data:

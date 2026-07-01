@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS juegos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL,
+    descripcion VARCHAR(400),
+    precio DOUBLE NOT NULL,
+    categoria VARCHAR(100),
+    stock INT NOT NULL DEFAULT 0
+    );
