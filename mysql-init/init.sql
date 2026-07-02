@@ -1,6 +1,3 @@
--- Script de inicializacion de SteamVerde
--- Se ejecuta automaticamente al crear el contenedor MySQL
-
 USE steam_verde;
 
 CREATE TABLE IF NOT EXISTS usuarios (
@@ -43,8 +40,8 @@ CREATE TABLE IF NOT EXISTS resenas (
     calificacion INT  NOT NULL CHECK (calificacion >= 1 AND calificacion <= 5),
     usuario_id   BIGINT NOT NULL,
     juego_id     BIGINT NOT NULL,
-    CONSTRAINT fk_resena_usuario      FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
-    CONSTRAINT fk_resena_juego        FOREIGN KEY (juego_id)   REFERENCES juegos(id),
+    CONSTRAINT fk_resena_usuario       FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+    CONSTRAINT fk_resena_juego         FOREIGN KEY (juego_id)   REFERENCES juegos(id),
     CONSTRAINT uq_resena_usuario_juego UNIQUE (usuario_id, juego_id)
 );
 
@@ -60,15 +57,15 @@ CREATE TABLE IF NOT EXISTS bloqueados (
     id             BIGINT AUTO_INCREMENT PRIMARY KEY,
     usuario_id     BIGINT NOT NULL,
     bloqueado_id   BIGINT NOT NULL,
-    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_bloqueo  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uk_usuario_bloqueado (usuario_id, bloqueado_id)
 );
 
 CREATE TABLE IF NOT EXISTS deseados (
-    id             BIGINT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id     BIGINT NOT NULL,
-    juego_id       BIGINT NOT NULL,
-    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id    BIGINT NOT NULL,
+    juego_id      BIGINT NOT NULL,
+    fecha_deseado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uk_usuario_juego_des (usuario_id, juego_id)
 );
 
@@ -76,14 +73,14 @@ CREATE TABLE IF NOT EXISTS favoritos (
     id             BIGINT AUTO_INCREMENT PRIMARY KEY,
     usuario_id     BIGINT NOT NULL,
     juego_id       BIGINT NOT NULL,
-    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_favorito TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uk_usuario_juego_fav (usuario_id, juego_id)
 );
 
 CREATE TABLE IF NOT EXISTS restringidos (
-    id             BIGINT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id     BIGINT NOT NULL,
-    restringido_id BIGINT NOT NULL,
-    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    id                 BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id         BIGINT NOT NULL,
+    restringido_id     BIGINT NOT NULL,
+    fecha_restriccion  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY uk_usuario_restringido (usuario_id, restringido_id)
 );
