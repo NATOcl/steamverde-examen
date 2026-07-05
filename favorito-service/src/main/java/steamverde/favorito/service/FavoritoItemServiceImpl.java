@@ -3,6 +3,7 @@ package steamverde.favorito.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import steamverde.favorito.client.JuegoClient;
 import steamverde.favorito.client.UsuarioClient;
 import steamverde.favorito.dto.FavoritoItemRequestDTO;
 import steamverde.favorito.exception.FavoritoItemNotFoundException;
@@ -18,6 +19,7 @@ public class FavoritoItemServiceImpl implements FavoritoItemService {
 
     private final FavoritoItemRepository repository;
     private final UsuarioClient usuarioClient;
+    private final JuegoClient juegoClient;
 
     @Override
     public FavoritoItem agregar(FavoritoItemRequestDTO dto) {
@@ -27,8 +29,16 @@ public class FavoritoItemServiceImpl implements FavoritoItemService {
             usuarioClient.validarUsuario(dto.getUsuarioId());
             log.info("Usuario validado correctamente");
         } catch (Exception e) {
-            log.error("Error validando usuario");
+            log.error("Error validando usuario: {}", e.getMessage());
             throw new RuntimeException("El usuario no existe");
+        }
+
+        try {
+            juegoClient.validarJuego(dto.getJuegoId());
+            log.info("Juego validado correctamente");
+        } catch (Exception e) {
+            log.error("Error validando juego: {}", e.getMessage());
+            throw new RuntimeException("El juego no existe");
         }
 
         if (repository.existsByUsuarioIdAndJuegoId(dto.getUsuarioId(), dto.getJuegoId())) {

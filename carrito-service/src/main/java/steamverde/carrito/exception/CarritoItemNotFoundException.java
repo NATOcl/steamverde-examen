@@ -1,6 +1,6 @@
-package steamverde.carrito.exception;
+package  steamverde.carrito.exception;
 
-public class CarritoItemNotFoundException extends RuntimeException {
+public class CarritoItemNotFoundException extends RuntimeException{
     public CarritoItemNotFoundException(String message) {
         super(message);
     }

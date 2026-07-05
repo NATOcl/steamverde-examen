@@ -5,17 +5,61 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "token", "value": "", "type": "string" },
-    { "key": "base_usuarios", "value": "http://localhost:8080", "type": "string" },
-    { "key": "base_juegos", "value": "http://localhost:8081", "type": "string" },
-    { "key": "base_carrito", "value": "http://localhost:8083", "type": "string" },
-    { "key": "base_biblioteca", "value": "http://localhost:8084", "type": "string" },
-    { "key": "base_resenas", "value": "http://localhost:8085", "type": "string" },
-    { "key": "base_bloqueados", "value": "http://localhost:8086", "type": "string" },
-    { "key": "base_restringidos", "value": "http://localhost:8087", "type": "string" },
-    { "key": "base_favorito", "value": "http://localhost:8088", "type": "string" },
-    { "key": "base_deseado", "value": "http://localhost:8089", "type": "string" },
-    { "key": "base_amigos", "value": "http://localhost:8091", "type": "string" }
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "base_usuarios",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "base_juegos",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "base_carrito",
+      "value": "http://localhost:8083",
+      "type": "string"
+    },
+    {
+      "key": "base_biblioteca",
+      "value": "http://localhost:8084",
+      "type": "string"
+    },
+    {
+      "key": "base_resenas",
+      "value": "http://localhost:8085",
+      "type": "string"
+    },
+    {
+      "key": "base_bloqueados",
+      "value": "http://localhost:8086",
+      "type": "string"
+    },
+    {
+      "key": "base_restringidos",
+      "value": "http://localhost:8087",
+      "type": "string"
+    },
+    {
+      "key": "base_favorito",
+      "value": "http://localhost:8088",
+      "type": "string"
+    },
+    {
+      "key": "base_deseado",
+      "value": "http://localhost:8089",
+      "type": "string"
+    },
+    {
+      "key": "base_amigos",
+      "value": "http://localhost:8091",
+      "type": "string"
+    }
   ],
   "item": [
     {
@@ -25,66 +69,198 @@
           "name": "Registrar usuario",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_usuarios}}/api/usuarios", "host": ["{{base_usuarios}}"], "path": ["api","usuarios"]},
-            "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"email\": \"juan@test.com\",\n  \"password\": \"123456\",\n  \"username\": \"juanp\"\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_usuarios}}/api/usuarios",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"email\": \"juan@test.com\",\n  \"password\": \"123456\",\n  \"username\": \"juanp\"\n}"
+            }
           }
         },
         {
           "name": "Login (obtener token)",
-          "event": [{"listen": "test", "script": {"exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.token);"], "type": "text/javascript"}}],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set('token', json.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_usuarios}}/api/auth/login", "host": ["{{base_usuarios}}"], "path": ["api","auth","login"]},
-            "body": {"mode": "raw", "raw": "{\n  \"email\": \"juan@test.com\",\n  \"password\": \"123456\"\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_usuarios}}/api/auth/login",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan@test.com\",\n  \"password\": \"123456\"\n}"
+            }
           }
         },
         {
           "name": "Listar todos los usuarios",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
-            "url": {"raw": "{{base_usuarios}}/api/usuarios", "host": ["{{base_usuarios}}"], "path": ["api","usuarios"]}
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_usuarios}}/api/usuarios",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            }
           }
         },
         {
           "name": "Obtener usuario por ID",
           "request": {
             "method": "GET",
-            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
-            "url": {"raw": "{{base_usuarios}}/api/usuarios/1", "host": ["{{base_usuarios}}"], "path": ["api","usuarios","1"]}
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_usuarios}}/api/usuarios/1",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Actualizar usuario",
           "request": {
             "method": "PUT",
-            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
-            "url": {"raw": "{{base_usuarios}}/api/usuarios/1", "host": ["{{base_usuarios}}"], "path": ["api","usuarios","1"]},
-            "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Juan Actualizado\",\n  \"email\": \"juan@test.com\",\n  \"password\": \"123456\",\n  \"username\": \"juanp\"\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_usuarios}}/api/usuarios/1",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Actualizado\",\n  \"email\": \"juan@test.com\",\n  \"password\": \"123456\",\n  \"username\": \"juanp\"\n}"
+            }
           }
         },
         {
           "name": "Eliminar usuario",
           "request": {
             "method": "DELETE",
-            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
-            "url": {"raw": "{{base_usuarios}}/api/usuarios/1", "host": ["{{base_usuarios}}"], "path": ["api","usuarios","1"]}
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_usuarios}}/api/usuarios/1",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Validar usuario (uso interno Feign)",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_usuarios}}/api/usuarios/1/validar", "host": ["{{base_usuarios}}"], "path": ["api","usuarios","1","validar"]}
+            "url": {
+              "raw": "{{base_usuarios}}/api/usuarios/1/validar",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "1",
+                "validar"
+              ]
+            }
           }
         },
         {
           "name": "Health check",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_usuarios}}/actuator/health", "host": ["{{base_usuarios}}"], "path": ["actuator","health"]}
+            "url": {
+              "raw": "{{base_usuarios}}/actuator/health",
+              "host": [
+                "{{base_usuarios}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
           }
         }
       ]
@@ -96,39 +272,103 @@
           "name": "Crear juego",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_juegos}}/api/juegos", "host": ["{{base_juegos}}"], "path": ["api","juegos"]},
-            "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Counter Strike 2\",\n  \"descripcion\": \"FPS competitivo multijugador\",\n  \"precio\": 29.99,\n  \"categoria\": \"FPS\",\n  \"stock\": 100\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_juegos}}/api/juegos",
+              "host": [
+                "{{base_juegos}}"
+              ],
+              "path": [
+                "api",
+                "juegos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Counter Strike 2\",\n  \"descripcion\": \"FPS competitivo multijugador\",\n  \"precio\": 29.99,\n  \"categoria\": \"FPS\",\n  \"stock\": 100\n}"
+            }
           }
         },
         {
           "name": "Listar todos los juegos",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_juegos}}/api/juegos", "host": ["{{base_juegos}}"], "path": ["api","juegos"]}
+            "url": {
+              "raw": "{{base_juegos}}/api/juegos",
+              "host": [
+                "{{base_juegos}}"
+              ],
+              "path": [
+                "api",
+                "juegos"
+              ]
+            }
           }
         },
         {
           "name": "Obtener juego por ID",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_juegos}}/api/juegos/1", "host": ["{{base_juegos}}"], "path": ["api","juegos","1"]}
+            "url": {
+              "raw": "{{base_juegos}}/api/juegos/1",
+              "host": [
+                "{{base_juegos}}"
+              ],
+              "path": [
+                "api",
+                "juegos",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Actualizar juego",
           "request": {
             "method": "PUT",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_juegos}}/api/juegos/1", "host": ["{{base_juegos}}"], "path": ["api","juegos","1"]},
-            "body": {"mode": "raw", "raw": "{\n  \"nombre\": \"Counter Strike 2\",\n  \"descripcion\": \"FPS competitivo actualizado\",\n  \"precio\": 19.99,\n  \"categoria\": \"FPS\",\n  \"stock\": 50\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_juegos}}/api/juegos/1",
+              "host": [
+                "{{base_juegos}}"
+              ],
+              "path": [
+                "api",
+                "juegos",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Counter Strike 2\",\n  \"descripcion\": \"FPS competitivo actualizado\",\n  \"precio\": 19.99,\n  \"categoria\": \"FPS\",\n  \"stock\": 50\n}"
+            }
           }
         },
         {
           "name": "Eliminar juego",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_juegos}}/api/juegos/1", "host": ["{{base_juegos}}"], "path": ["api","juegos","1"]}
+            "url": {
+              "raw": "{{base_juegos}}/api/juegos/1",
+              "host": [
+                "{{base_juegos}}"
+              ],
+              "path": [
+                "api",
+                "juegos",
+                "1"
+              ]
+            }
           }
         }
       ]
@@ -140,23 +380,61 @@
           "name": "Agregar al carrito",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_carrito}}/api/carrito", "host": ["{{base_carrito}}"], "path": ["api","carrito"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_carrito}}/api/carrito",
+              "host": [
+                "{{base_carrito}}"
+              ],
+              "path": [
+                "api",
+                "carrito"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"
+            }
           }
         },
         {
           "name": "Ver carrito de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_carrito}}/api/carrito/usuario/1", "host": ["{{base_carrito}}"], "path": ["api","carrito","usuario","1"]}
+            "url": {
+              "raw": "{{base_carrito}}/api/carrito/usuario/1",
+              "host": [
+                "{{base_carrito}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Eliminar item del carrito",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_carrito}}/api/carrito/1", "host": ["{{base_carrito}}"], "path": ["api","carrito","1"]}
+            "url": {
+              "raw": "{{base_carrito}}/api/carrito/1",
+              "host": [
+                "{{base_carrito}}"
+              ],
+              "path": [
+                "api",
+                "carrito",
+                "1"
+              ]
+            }
           }
         }
       ]
@@ -168,23 +446,64 @@
           "name": "Agregar a biblioteca",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_biblioteca}}/api/biblioteca", "host": ["{{base_biblioteca}}"], "path": ["api","biblioteca"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_biblioteca}}/api/biblioteca",
+              "host": [
+                "{{base_biblioteca}}"
+              ],
+              "path": [
+                "api",
+                "biblioteca"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"
+            }
           }
         },
         {
           "name": "Ver biblioteca de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_biblioteca}}/api/biblioteca/usuario/1", "host": ["{{base_biblioteca}}"], "path": ["api","biblioteca","usuario","1"]}
+            "url": {
+              "raw": "{{base_biblioteca}}/api/biblioteca/usuario/1",
+              "host": [
+                "{{base_biblioteca}}"
+              ],
+              "path": [
+                "api",
+                "biblioteca",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Verificar si juego esta en biblioteca",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_biblioteca}}/api/biblioteca/usuario/1/juego/1", "host": ["{{base_biblioteca}}"], "path": ["api","biblioteca","usuario","1","juego","1"]}
+            "url": {
+              "raw": "{{base_biblioteca}}/api/biblioteca/usuario/1/juego/1",
+              "host": [
+                "{{base_biblioteca}}"
+              ],
+              "path": [
+                "api",
+                "biblioteca",
+                "usuario",
+                "1",
+                "juego",
+                "1"
+              ]
+            }
           }
         }
       ]
@@ -196,23 +515,62 @@
           "name": "Crear reseña",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_resenas}}/api/resenas", "host": ["{{base_resenas}}"], "path": ["api","resenas"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1,\n  \"comentario\": \"Excelente juego, muy entretenido\",\n  \"calificacion\": 5\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_resenas}}/api/resenas",
+              "host": [
+                "{{base_resenas}}"
+              ],
+              "path": [
+                "api",
+                "resenas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1,\n  \"comentario\": \"Excelente juego, muy entretenido\",\n  \"calificacion\": 5\n}"
+            }
           }
         },
         {
           "name": "Reseñas por juego",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_resenas}}/api/resenas/juego/1", "host": ["{{base_resenas}}"], "path": ["api","resenas","juego","1"]}
+            "url": {
+              "raw": "{{base_resenas}}/api/resenas/juego/1",
+              "host": [
+                "{{base_resenas}}"
+              ],
+              "path": [
+                "api",
+                "resenas",
+                "juego",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Reseñas por usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_resenas}}/api/resenas/usuario/1", "host": ["{{base_resenas}}"], "path": ["api","resenas","usuario","1"]}
+            "url": {
+              "raw": "{{base_resenas}}/api/resenas/usuario/1",
+              "host": [
+                "{{base_resenas}}"
+              ],
+              "path": [
+                "api",
+                "resenas",
+                "usuario",
+                "1"
+              ]
+            }
           }
         }
       ]
@@ -224,30 +582,83 @@
           "name": "Bloquear usuario",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_bloqueados}}/api/bloqueados", "host": ["{{base_bloqueados}}"], "path": ["api","bloqueados"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"bloqueadoId\": 2\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_bloqueados}}/api/bloqueados",
+              "host": [
+                "{{base_bloqueados}}"
+              ],
+              "path": [
+                "api",
+                "bloqueados"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"bloqueadoId\": 2\n}"
+            }
           }
         },
         {
           "name": "Ver bloqueados de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_bloqueados}}/api/bloqueados/usuario/1", "host": ["{{base_bloqueados}}"], "path": ["api","bloqueados","usuario","1"]}
+            "url": {
+              "raw": "{{base_bloqueados}}/api/bloqueados/usuario/1",
+              "host": [
+                "{{base_bloqueados}}"
+              ],
+              "path": [
+                "api",
+                "bloqueados",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Verificar si esta bloqueado",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_bloqueados}}/api/bloqueados/usuario/1/existe/2", "host": ["{{base_bloqueados}}"], "path": ["api","bloqueados","usuario","1","existe","2"]}
+            "url": {
+              "raw": "{{base_bloqueados}}/api/bloqueados/usuario/1/existe/2",
+              "host": [
+                "{{base_bloqueados}}"
+              ],
+              "path": [
+                "api",
+                "bloqueados",
+                "usuario",
+                "1",
+                "existe",
+                "2"
+              ]
+            }
           }
         },
         {
           "name": "Desbloquear usuario",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_bloqueados}}/api/bloqueados/usuario/1/2", "host": ["{{base_bloqueados}}"], "path": ["api","bloqueados","usuario","1","2"]}
+            "url": {
+              "raw": "{{base_bloqueados}}/api/bloqueados/usuario/1/2",
+              "host": [
+                "{{base_bloqueados}}"
+              ],
+              "path": [
+                "api",
+                "bloqueados",
+                "usuario",
+                "1",
+                "2"
+              ]
+            }
           }
         }
       ]
@@ -259,30 +670,83 @@
           "name": "Restringir usuario",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_restringidos}}/api/restringidos", "host": ["{{base_restringidos}}"], "path": ["api","restringidos"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"restringidoId\": 2\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_restringidos}}/api/restringidos",
+              "host": [
+                "{{base_restringidos}}"
+              ],
+              "path": [
+                "api",
+                "restringidos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"restringidoId\": 2\n}"
+            }
           }
         },
         {
           "name": "Ver restringidos de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_restringidos}}/api/restringidos/usuario/1", "host": ["{{base_restringidos}}"], "path": ["api","restringidos","usuario","1"]}
+            "url": {
+              "raw": "{{base_restringidos}}/api/restringidos/usuario/1",
+              "host": [
+                "{{base_restringidos}}"
+              ],
+              "path": [
+                "api",
+                "restringidos",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Verificar si esta restringido",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_restringidos}}/api/restringidos/usuario/1/existe/2", "host": ["{{base_restringidos}}"], "path": ["api","restringidos","usuario","1","existe","2"]}
+            "url": {
+              "raw": "{{base_restringidos}}/api/restringidos/usuario/1/existe/2",
+              "host": [
+                "{{base_restringidos}}"
+              ],
+              "path": [
+                "api",
+                "restringidos",
+                "usuario",
+                "1",
+                "existe",
+                "2"
+              ]
+            }
           }
         },
         {
           "name": "Quitar restriccion",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_restringidos}}/api/restringidos/usuario/1/2", "host": ["{{base_restringidos}}"], "path": ["api","restringidos","usuario","1","2"]}
+            "url": {
+              "raw": "{{base_restringidos}}/api/restringidos/usuario/1/2",
+              "host": [
+                "{{base_restringidos}}"
+              ],
+              "path": [
+                "api",
+                "restringidos",
+                "usuario",
+                "1",
+                "2"
+              ]
+            }
           }
         }
       ]
@@ -294,30 +758,109 @@
           "name": "Agregar favorito",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_favorito}}/api/favoritos", "host": ["{{base_favorito}}"], "path": ["api","favoritos"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_favorito}}/api/favoritos",
+              "host": [
+                "{{base_favorito}}"
+              ],
+              "path": [
+                "api",
+                "favoritos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"
+            }
           }
         },
         {
           "name": "Ver favoritos de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_favorito}}/api/favoritos/usuario/1", "host": ["{{base_favorito}}"], "path": ["api","favoritos","usuario","1"]}
+            "url": {
+              "raw": "{{base_favorito}}/api/favoritos/usuario/1",
+              "host": [
+                "{{base_favorito}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Verificar si es favorito",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_favorito}}/api/favoritos/usuario/1/existe/1", "host": ["{{base_favorito}}"], "path": ["api","favoritos","usuario","1","existe","1"]}
+            "url": {
+              "raw": "{{base_favorito}}/api/favoritos/usuario/1/existe/1",
+              "host": [
+                "{{base_favorito}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "usuario",
+                "1",
+                "existe",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Eliminar favorito",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_favorito}}/api/favoritos/usuario/1/1", "host": ["{{base_favorito}}"], "path": ["api","favoritos","usuario","1","1"]}
+            "url": {
+              "raw": "{{base_favorito}}/api/favoritos/usuario/1/1",
+              "host": [
+                "{{base_favorito}}"
+              ],
+              "path": [
+                "api",
+                "favoritos",
+                "usuario",
+                "1",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agregar favorito - juego inexistente (debe dar error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_favorito}}/api/favoritos",
+              "host": [
+                "{{base_favorito}}"
+              ],
+              "path": [
+                "api",
+                "favoritos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"usuarioId\": 1, \"juegoId\": 9999}"
+            }
           }
         }
       ]
@@ -329,30 +872,83 @@
           "name": "Agregar a lista de deseos",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_deseado}}/api/deseados", "host": ["{{base_deseado}}"], "path": ["api","deseados"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_deseado}}/api/deseados",
+              "host": [
+                "{{base_deseado}}"
+              ],
+              "path": [
+                "api",
+                "deseados"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"juegoId\": 1\n}"
+            }
           }
         },
         {
           "name": "Ver lista de deseos de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_deseado}}/api/deseados/usuario/1", "host": ["{{base_deseado}}"], "path": ["api","deseados","usuario","1"]}
+            "url": {
+              "raw": "{{base_deseado}}/api/deseados/usuario/1",
+              "host": [
+                "{{base_deseado}}"
+              ],
+              "path": [
+                "api",
+                "deseados",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Verificar si esta en lista de deseos",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_deseado}}/api/deseados/usuario/1/existe/1", "host": ["{{base_deseado}}"], "path": ["api","deseados","usuario","1","existe","1"]}
+            "url": {
+              "raw": "{{base_deseado}}/api/deseados/usuario/1/existe/1",
+              "host": [
+                "{{base_deseado}}"
+              ],
+              "path": [
+                "api",
+                "deseados",
+                "usuario",
+                "1",
+                "existe",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Eliminar de lista de deseos",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_deseado}}/api/deseados/usuario/1/1", "host": ["{{base_deseado}}"], "path": ["api","deseados","usuario","1","1"]}
+            "url": {
+              "raw": "{{base_deseado}}/api/deseados/usuario/1/1",
+              "host": [
+                "{{base_deseado}}"
+              ],
+              "path": [
+                "api",
+                "deseados",
+                "usuario",
+                "1",
+                "1"
+              ]
+            }
           }
         }
       ]
@@ -364,30 +960,84 @@
           "name": "Agregar amigo",
           "request": {
             "method": "POST",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
-            "url": {"raw": "{{base_amigos}}/api/amigos", "host": ["{{base_amigos}}"], "path": ["api","amigos"]},
-            "body": {"mode": "raw", "raw": "{\n  \"usuarioId\": 1,\n  \"amigoId\": 2\n}"}
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_amigos}}/api/amigos",
+              "host": [
+                "{{base_amigos}}"
+              ],
+              "path": [
+                "api",
+                "amigos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"amigoId\": 2\n}"
+            }
           }
         },
         {
           "name": "Ver amigos de usuario",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_amigos}}/api/amigos/usuario/1", "host": ["{{base_amigos}}"], "path": ["api","amigos","usuario","1"]}
+            "url": {
+              "raw": "{{base_amigos}}/api/amigos/usuario/1",
+              "host": [
+                "{{base_amigos}}"
+              ],
+              "path": [
+                "api",
+                "amigos",
+                "usuario",
+                "1"
+              ]
+            }
           }
         },
         {
           "name": "Verificar si son amigos",
           "request": {
             "method": "GET",
-            "url": {"raw": "{{base_amigos}}/api/amigos/usuario/1/amigo/2", "host": ["{{base_amigos}}"], "path": ["api","amigos","usuario","1","amigo","2"]}
+            "url": {
+              "raw": "{{base_amigos}}/api/amigos/usuario/1/amigo/2",
+              "host": [
+                "{{base_amigos}}"
+              ],
+              "path": [
+                "api",
+                "amigos",
+                "usuario",
+                "1",
+                "amigo",
+                "2"
+              ]
+            }
           }
         },
         {
           "name": "Eliminar amigo",
           "request": {
             "method": "DELETE",
-            "url": {"raw": "{{base_amigos}}/api/amigos/usuario/1/amigo/2", "host": ["{{base_amigos}}"], "path": ["api","amigos","usuario","1","amigo","2"]}
+            "url": {
+              "raw": "{{base_amigos}}/api/amigos/usuario/1/amigo/2",
+              "host": [
+                "{{base_amigos}}"
+              ],
+              "path": [
+                "api",
+                "amigos",
+                "usuario",
+                "1",
+                "amigo",
+                "2"
+              ]
+            }
           }
         }
       ]
