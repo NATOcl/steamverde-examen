@@ -76,6 +76,7 @@ services:
       - DATABASE_USERNAME=root
       - DATABASE_PASSWORD=
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
+      - JUEGOS_SERVICE_URL=http://juegos-service:8081
 
   # ==================== RESENAS SERVICE ====================
   resenas-service:
