@@ -1,5 +1,4 @@
-# render.yaml - Configuracion de despliegue SteamVerde en Render
-# Despliega todos los microservicios en Render.com
+# render.yaml - SteamVerde en Render con Aiven MySQL
 services:
 
   # ==================== EUREKA SERVER ====================
@@ -11,7 +10,7 @@ services:
     plan: free
     envVars:
       - key: PORT
-        value: 8761
+        value: 8080
 
   # ==================== GATEWAY SERVICE ====================
   - type: web
@@ -22,7 +21,7 @@ services:
     plan: free
     envVars:
       - key: PORT
-        value: 8090
+        value: 8080
       - key: EUREKA_URL
         value: https://steamverde-eureka.onrender.com/eureka/
       - key: USUARIOS_SERVICE_URL
@@ -47,17 +46,11 @@ services:
       - key: PORT
         value: 8080
       - key: DATABASE_URL
-        fromDatabase:
-          name: steamverde-usuarios-db
-          property: connectionString
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
       - key: DATABASE_USERNAME
-        fromDatabase:
-          name: steamverde-usuarios-db
-          property: user
+        value: avnadmin
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: steamverde-usuarios-db
-          property: password
+        value: AVNS_g6HXGynrxai5wNvjtwJ
       - key: EUREKA_URL
         value: https://steamverde-eureka.onrender.com/eureka/
       - key: JWT_SECRET
@@ -72,48 +65,15 @@ services:
     plan: free
     envVars:
       - key: PORT
-        value: 8081
+        value: 8080
       - key: DATABASE_URL
-        fromDatabase:
-          name: steamverde-juegos-db
-          property: connectionString
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
       - key: DATABASE_USERNAME
-        fromDatabase:
-          name: steamverde-juegos-db
-          property: user
+        value: avnadmin
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: steamverde-juegos-db
-          property: password
+        value: AVNS_g6HXGynrxai5wNvjtwJ
       - key: EUREKA_URL
         value: https://steamverde-eureka.onrender.com/eureka/
-
-  # ==================== BIBLIOTECA SERVICE ====================
-  - type: web
-    name: steamverde-biblioteca
-    runtime: docker
-    dockerfilePath: ./biblioteca-service/Dockerfile
-    dockerContext: ./biblioteca-service
-    plan: free
-    envVars:
-      - key: PORT
-        value: 8084
-      - key: DATABASE_URL
-        fromDatabase:
-          name: steamverde-biblioteca-db
-          property: connectionString
-      - key: DATABASE_USERNAME
-        fromDatabase:
-          name: steamverde-biblioteca-db
-          property: user
-      - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: steamverde-biblioteca-db
-          property: password
-      - key: EUREKA_URL
-        value: https://steamverde-eureka.onrender.com/eureka/
-      - key: USUARIOS_SERVICE_URL
-        value: https://steamverde-usuarios.onrender.com
 
   # ==================== CARRITO SERVICE ====================
   - type: web
@@ -124,19 +84,34 @@ services:
     plan: free
     envVars:
       - key: PORT
-        value: 8083
+        value: 8080
       - key: DATABASE_URL
-        fromDatabase:
-          name: steamverde-carrito-db
-          property: connectionString
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
       - key: DATABASE_USERNAME
-        fromDatabase:
-          name: steamverde-carrito-db
-          property: user
+        value: avnadmin
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: steamverde-carrito-db
-          property: password
+        value: AVNS_g6HXGynrxai5wNvjtwJ
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+  # ==================== BIBLIOTECA SERVICE ====================
+  - type: web
+    name: steamverde-biblioteca
+    runtime: docker
+    dockerfilePath: ./biblioteca-service/Dockerfile
+    dockerContext: ./biblioteca-service
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
+      - key: DATABASE_USERNAME
+        value: avnadmin
+      - key: DATABASE_PASSWORD
+        value: AVNS_g6HXGynrxai5wNvjtwJ
       - key: EUREKA_URL
         value: https://steamverde-eureka.onrender.com/eureka/
       - key: USUARIOS_SERVICE_URL
@@ -151,32 +126,121 @@ services:
     plan: free
     envVars:
       - key: PORT
-        value: 8085
+        value: 8080
       - key: DATABASE_URL
-        fromDatabase:
-          name: steamverde-resenas-db
-          property: connectionString
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
       - key: DATABASE_USERNAME
-        fromDatabase:
-          name: steamverde-resenas-db
-          property: user
+        value: avnadmin
       - key: DATABASE_PASSWORD
-        fromDatabase:
-          name: steamverde-resenas-db
-          property: password
+        value: AVNS_g6HXGynrxai5wNvjtwJ
       - key: EUREKA_URL
         value: https://steamverde-eureka.onrender.com/eureka/
       - key: USUARIOS_SERVICE_URL
         value: https://steamverde-usuarios.onrender.com
 
-databases:
-  - name: steamverde-usuarios-db
+  # ==================== BLOQUEADOS SERVICE ====================
+  - type: web
+    name: steamverde-bloqueados
+    runtime: docker
+    dockerfilePath: ./bloqueados-service/Dockerfile
+    dockerContext: ./bloqueados-service
     plan: free
-  - name: steamverde-juegos-db
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
+      - key: DATABASE_USERNAME
+        value: avnadmin
+      - key: DATABASE_PASSWORD
+        value: AVNS_g6HXGynrxai5wNvjtwJ
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+  # ==================== RESTRINGIDOS SERVICE ====================
+  - type: web
+    name: steamverde-restringidos
+    runtime: docker
+    dockerfilePath: ./restringidos-service/Dockerfile
+    dockerContext: ./restringidos-service
     plan: free
-  - name: steamverde-biblioteca-db
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
+      - key: DATABASE_USERNAME
+        value: avnadmin
+      - key: DATABASE_PASSWORD
+        value: AVNS_g6HXGynrxai5wNvjtwJ
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+  # ==================== FAVORITO SERVICE ====================
+  - type: web
+    name: steamverde-favorito
+    runtime: docker
+    dockerfilePath: ./favorito-service/Dockerfile
+    dockerContext: ./favorito-service
     plan: free
-  - name: steamverde-carrito-db
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
+      - key: DATABASE_USERNAME
+        value: avnadmin
+      - key: DATABASE_PASSWORD
+        value: AVNS_g6HXGynrxai5wNvjtwJ
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+      - key: JUEGOS_SERVICE_URL
+        value: https://steamverde-juegos.onrender.com
+
+  # ==================== DESEADO SERVICE ====================
+  - type: web
+    name: steamverde-deseado
+    runtime: docker
+    dockerfilePath: ./deseado-service/Dockerfile
+    dockerContext: ./deseado-service
     plan: free
-  - name: steamverde-resenas-db
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
+      - key: DATABASE_USERNAME
+        value: avnadmin
+      - key: DATABASE_PASSWORD
+        value: AVNS_g6HXGynrxai5wNvjtwJ
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
+
+  # ==================== AMIGOS SERVICE ====================
+  - type: web
+    name: steamverde-amigos
+    runtime: docker
+    dockerfilePath: ./amigos-service/Dockerfile
+    dockerContext: ./amigos-service
     plan: free
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        value: jdbc:mysql://mysql-64afe9b-duocuc-23f9.i.aivencloud.com:19731/defaultdb?serverTimezone=UTC&useSSL=true&requireSSL=true&allowPublicKeyRetrieval=true
+      - key: DATABASE_USERNAME
+        value: avnadmin
+      - key: DATABASE_PASSWORD
+        value: AVNS_g6HXGynrxai5wNvjtwJ
+      - key: EUREKA_URL
+        value: https://steamverde-eureka.onrender.com/eureka/
+      - key: USUARIOS_SERVICE_URL
+        value: https://steamverde-usuarios.onrender.com
