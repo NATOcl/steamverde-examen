@@ -4,8 +4,8 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-@FeignClient(name = "usuarios-ms", url = "${usuarios.service.url}/api/usuarios")
-public interface UsuarioClient {
-    @GetMapping("/{id}/validar")
-    Object validarUsuario(@PathVariable("id") Long id);
+@FeignClient(name= "juegos-ms", url = "${juegos.service.url:http://localhost:8081}")
+public interface JuegoClient {
+    @GetMapping("/api/juegos/{id}")
+    Object validarJuego(@PathVariable("id") Long juegoId);
 }
