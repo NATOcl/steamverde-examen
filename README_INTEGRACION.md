@@ -1,151 +1,46 @@
-# SteamVerde — Integración de Eureka, Gateway, JWT, DataFaker y Testing
+## Orden de inicio local 
 
-## Resumen de lo agregado
+1. eureka-server (puerto: 8761)
+2. usuarios-service(puerto: 8080)
+3. juegos-service (puerto: 8081)
+4. carrito-service (puerto: 8083)
+5. biblioteca-service (puerto: 8084)
+6. resena-service (puerto: 8085)
+7. restringidos-service (puerto: 8087)
+8. favorito-service (puerto: 8088)
+9. deseado-service (puerto: 8089)
+10. getaway-service (puerto: 8090)
+11. amigos-service (puerto: 8091)
+12. bloqueados-service (puerto: 8086)
 
-| Componente | Dónde | Qué hace |
-|---|---|---|
-| **Eureka Server** | proyecto nuevo (puerto 8761) | Registro y descubrimiento de microservicios |
-| **Gateway** | proyecto nuevo (puerto 8090) | Punto de entrada único, redirige por nombre vía Eureka |
-| **JWT (Token)** | solo `usuarios` | Login genera token; endpoints protegidos requieren `Authorization: Bearer <token>` |
-| **DataFaker** | solo `usuarios` | Genera 5 usuarios de prueba al arrancar si la tabla está vacía |
-| **Testing** | solo `usuarios` | Tests unitarios (Mockito) + integración (MockMvc) |
-| **Eureka Client** | en los 5 microservicios | Cada uno se registra en Eureka al arrancar |
+## Logica de cada Microservicio
 
----
+1. usuarios-service:
+El email debe ser unico por usuario, El usenarme debe ser unico, No se puede crear usuario con email/user ocupados.
 
-## Pasos de instalación
+2. juegos-service:
+El nombre del juego debe ser unico,el precio debe ser mayor a 0, el stock debe ser mayor a 0.
 
-### 1. Eureka Server (proyecto nuevo)
-1. Crear proyecto nuevo en IntelliJ: `eureka-server`
-2. Copiar `eureka-server/pom.xml`, `EurekaServerApplication.java` y `application.properties`
-3. Arrancar primero que todos los demás
-4. Verificar en navegador: `http://localhost:8761` — debe mostrar el dashboard de Eureka
+3. carrito-service:
+Debe existir un usuario valido, la cantidad minima es 1 y la maxima es determinada por el stock.
 
-### 2. Gateway (proyecto nuevo)
-1. Crear proyecto nuevo en IntelliJ: `gateway-service`
-2. Copiar `gateway-service/pom.xml`, `GatewayApplication.java` y `application.properties`
-3. Arrancar después de Eureka
+4. biblioteca-service:
+El usario debe existir, el usuario no puede tener el juego dos veces,la fecha se registra automatimente.
 
-### 3. Usuarios (modificar existente)
-1. Reemplazar `pom.xml` completo (agrega Security, JWT, DataFaker, Eureka, Testing)
-2. Reemplazar `application.properties`
-3. Reemplazar `UsuariosApplication.java` (agrega `@EnableDiscoveryClient`)
-4. Reemplazar `UsuarioServiceImpl.java` (agrega encriptación BCrypt)
-5. Agregar archivos nuevos:
-   - `security/JwtUtil.java`
-   - `security/JwtAuthFilter.java`
-   - `security/SecurityConfig.java`
-   - `dto/LoginRequestDTO.java`
-   - `dto/LoginResponseDTO.java`
-   - `controller/AuthController.java`
-   - `config/DataFakerLoader.java`
-6. Agregar tests:
-   - `test/.../service/UsuarioServiceImplTest.java`
-   - `test/.../controller/UsuarioControllerIntegrationTest.java`
+5. resena-service:
+El usuario debe existir, la clasificacion debe ser entre 1 y 5, el usuario no puede reseñar el mismo juego.
 
-### 4. Juegos (modificar existente)
-1. Reemplazar `pom.xml` completo (corrige versión 4.0.6→3.4.5, agrega Eureka)
-2. Reemplazar `application.properties` (cambia nombre a `juegos-service`, agrega Eureka)
-3. Reemplazar `JuegosApplication.java` (agrega `@EnableDiscoveryClient`)
+6. restringidos-service:
+El ambos usuario deben existir, el usario que restringe y el restringido.
 
-### 5. Carrito, Biblioteca, Resenas (modificar existentes)
-1. Agregar dependencia Eureka Client al `pom.xml` (ver `AGREGAR_EUREKA_A_POMS.txt`)
-2. Reemplazar `application.properties` (cambia nombre a `*-service`, agrega Eureka)
-3. Reemplazar `*Application.java` (agrega `@EnableDiscoveryClient`)
+7. favorito-service:
+Tanto como el usuario que registra el juego como favorito y el juego deben existir.
 
----
+8. deseado-service:
+Tanto como el usuario que registra el juego como desead y el juego deben existir.
 
-## Orden de arranque actualizado
+9. amigos-service:
+Tanto como el usario como el que deasea agregar como amigo deben existir.
 
-```
-1° Eureka Server   → 8761
-2° Usuarios        → 8080
-3° Juegos          → 8081
-4° Carrito         → 8083
-5° Biblioteca      → 8084
-6° Resenas         → 8085
-7° Gateway         → 8090
-```
-
-Esperar `Started ... in X seconds` en cada uno antes de continuar.
-Verificar en `http://localhost:8761` que los 6 microservicios aparezcan como `UP`.
-
----
-
-## Probar JWT en Postman
-
-### 1. Registrar usuario (público, sin token)
-```
-POST http://localhost:8080/api/usuarios
-Content-Type: application/json
-
-{
-  "nombre": "Juan Perez",
-  "email": "juan@gmail.com",
-  "password": "123456",
-  "username": "juanp"
-}
-```
-
-### 2. Login (público, genera el token)
-```
-POST http://localhost:8080/api/auth/login
-Content-Type: application/json
-
-{
-  "email": "juan@gmail.com",
-  "password": "123456"
-}
-```
-Respuesta:
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "tipo": "Bearer",
-  "email": "juan@gmail.com"
-}
-```
-
-### 3. Usar el token en endpoints protegidos
-```
-GET http://localhost:8080/api/usuarios
-Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
-```
-
-Sin el header `Authorization`, este endpoint retorna **401/403**.
-
----
-
-## Probar el Gateway
-
-Una vez todo registrado en Eureka, accede a través del Gateway en vez de los puertos individuales:
-
-```
-GET http://localhost:8090/usuarios/api/usuarios
-GET http://localhost:8090/juegos/api/juegos
-GET http://localhost:8090/carrito/api/carrito/usuario/1
-GET http://localhost:8090/biblioteca/api/biblioteca/usuario/1
-GET http://localhost:8090/resenas/api/resenas/juego/1
-```
-
-El Gateway quita el prefijo (`/usuarios`, `/juegos`, etc.) y redirige internamente al microservicio correspondiente usando el nombre registrado en Eureka.
-
----
-
-## DataFaker — usuarios de prueba
-
-Al arrancar usuarios por primera vez (tabla vacía), se crean automáticamente 5 usuarios falsos con:
-- Nombre y email generados aleatoriamente (locale español)
-- Username aleatorio
-- **Contraseña por defecto: `123456`** (encriptada con BCrypt)
-
-Puedes usar el email de cualquiera de estos usuarios para probar el login.
-
----
-
-## Ejecutar los tests
-
-En IntelliJ, clic derecho sobre la carpeta `src/test/java` del microservicio usuarios → **Run 'Tests in usuarios'**.
-
-- `UsuarioServiceImplTest` — pruebas unitarias con Mockito (no requieren BD)
-- `UsuarioControllerIntegrationTest` — pruebas de integración con MockMvc (requieren BD activa)
+10. bloqueados-service:
+Tanto como el usuario y el usario a bloquear deben existir.
