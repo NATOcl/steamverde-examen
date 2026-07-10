@@ -32,7 +32,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
 
   # ==================== JUEGOS SERVICE ====================
   juegos-service:
@@ -45,7 +45,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
 
   # ==================== CARRITO SERVICE ====================
   carrito-service:
@@ -59,7 +59,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
       - JUEGOS_SERVICE_URL=http://juegos-service:8081
 
@@ -75,7 +75,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
       - JUEGOS_SERVICE_URL=http://juegos-service:8081
 
@@ -91,7 +91,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
       - JUEGOS_SERVICE_URL=http://juegos-service:8081
 
@@ -107,7 +107,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
 
   # ==================== RESTRINGIDOS SERVICE ====================
@@ -122,7 +122,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
 
   # ==================== FAVORITO SERVICE ====================
@@ -138,7 +138,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
       - JUEGOS_SERVICE_URL=http://juegos-service:8081
 
@@ -154,7 +154,7 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
       - JUEGOS_SERVICE_URL=http://juegos-service:8081
 
@@ -170,5 +170,5 @@ services:
       - EUREKA_URL=http://eureka-server:8761/eureka/
       - DATABASE_URL=jdbc:mysql://host.docker.internal:3306/steam_verde?serverTimezone=UTC
       - DATABASE_USERNAME=root
-      - DATABASE_PASSWORD=
+      - DATABASE_PASSWORD=system
       - USUARIOS_SERVICE_URL=http://usuarios-service:8080
