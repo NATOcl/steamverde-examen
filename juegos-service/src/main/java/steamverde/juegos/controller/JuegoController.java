@@ -2,14 +2,19 @@ package steamverde.juegos.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import steamverde.juegos.dto.JuegoRequestDTO;
 import steamverde.juegos.model.Juego;
 import steamverde.juegos.service.JuegoService;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 @RestController
 @RequestMapping("/api/juegos")
@@ -20,18 +25,38 @@ public class JuegoController { // Controlador REST encargado de manejar las peti
 
 
     @PostMapping
-    public ResponseEntity<Juego> crear(@Valid @RequestBody JuegoRequestDTO dto) {// Recibe y valida los datos enviados desde el cliente
-        return ResponseEntity.status(HttpStatus.CREATED).body(juegoService.guardarJuego(dto));// Guarda el juego y retorna código HTTP 201 CREATED
+    public ResponseEntity<EntityModel<Juego>> crear(@Valid @RequestBody JuegoRequestDTO dto) {
+        Juego juego = juegoService.guardarJuego(dto);
+        EntityModel<Juego> model = EntityModel.of(juego,
+                linkTo(methodOn(JuegoController.class).buscarPorId(juego.getId())).withSelfRel(),
+                linkTo(methodOn(JuegoController.class).listar()).withRel("todos-los-juegos"),
+                linkTo(methodOn(JuegoController.class).eliminar(juego.getId())).withRel("eliminar"));
+        return ResponseEntity.status(HttpStatus.CREATED).body(model);
     }
 
     @GetMapping// Maneja peticiones HTTP GET para listar todos los juegos
-    public ResponseEntity<List<Juego>> listar() {
-        return ResponseEntity.ok(juegoService.listarTodos());
+    public ResponseEntity<CollectionModel<EntityModel<Juego>>> listar() {
+        List<EntityModel<Juego>> juegos = juegoService.listarTodos()
+                .stream()
+                .map(j -> EntityModel.of(j,
+                        linkTo(methodOn(JuegoController.class).buscarPorId(j.getId())).withSelfRel(),
+                        linkTo(methodOn(JuegoController.class).eliminar(j.getId())).withRel("eliminar")
+                ))
+                .collect(Collectors.toList());
+        CollectionModel<EntityModel<Juego>> collection = CollectionModel.of(juegos,
+                linkTo(methodOn(JuegoController.class).listar()).withSelfRel()
+        );
+        return ResponseEntity.ok(collection);
     }// Retorna la lista de todos los juegos
 
     @GetMapping("/{id}") // Maneja peticiones GET para buscar un juego por ID
-    public ResponseEntity<Juego> buscarPorId(@PathVariable Long id) {// Obtiene el ID desde la URL
-        return ResponseEntity.ok(juegoService.obtenerPorId(id));// Retorna el juego encontrado
+    public ResponseEntity<EntityModel<Juego>> buscarPorId(@PathVariable Long id) {
+        Juego juego = juegoService.obtenerPorId(id);
+        EntityModel<Juego> model = EntityModel.of(juego,
+                linkTo(methodOn(JuegoController.class).buscarPorId(id)).withSelfRel(),
+                linkTo(methodOn(JuegoController.class).listar()).withRel("todos-los-juegos"),
+                linkTo(methodOn(JuegoController.class).eliminar(id)).withRel("eliminar"));
+        return ResponseEntity.ok(model);
     }
 
     // CORRECCIÓN: Se agregan los métodos PUT y DELETE que faltaban (CRUD incompleto)

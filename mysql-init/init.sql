@@ -1,3 +1,4 @@
+CREATE DATABASE IF NO EXISTS steam_verde;
 USE steam_verde;
 
 CREATE TABLE IF NOT EXISTS usuarios (

@@ -3,13 +3,19 @@ package steamverde.usuarios.controller;
 import steamverde.usuarios.dto.UsuarioRequestDTO;
 import steamverde.usuarios.dto.UsuarioResponseDTO;
 import steamverde.usuarios.service.UsuarioService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 @RestController
 @RequestMapping("/api/usuarios")
@@ -19,24 +25,47 @@ public class UsuarioController {
     private final UsuarioService usuarioService;
 
     @PostMapping
-    public ResponseEntity<UsuarioResponseDTO> crear(@Valid @RequestBody UsuarioRequestDTO dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.crear(dto));
+    public ResponseEntity<EntityModel<UsuarioResponseDTO>> crear(@Valid @RequestBody UsuarioRequestDTO dto) {
+        UsuarioResponseDTO usuario = usuarioService.crear(dto);
+        EntityModel<UsuarioResponseDTO> model = EntityModel.of(usuario,
+                linkTo(methodOn(UsuarioController.class).obtenerPorId(usuario.getId())).withSelfRel(),
+                linkTo(methodOn(UsuarioController.class).listar()).withRel("todos-los-usuarios"),
+                linkTo(methodOn(UsuarioController.class).eliminar(usuario.getId())).withRel("eliminar"));
+        return ResponseEntity.status(HttpStatus.CREATED).body(model);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioResponseDTO> obtenerPorId(@PathVariable Long id) {
-        return ResponseEntity.ok(usuarioService.obtenerPorId(id));
+    public ResponseEntity<EntityModel<UsuarioResponseDTO>> obtenerPorId(@PathVariable Long id) {
+        UsuarioResponseDTO usuario = usuarioService.obtenerPorId(id);
+        EntityModel<UsuarioResponseDTO> model = EntityModel.of(usuario,
+                linkTo(methodOn(UsuarioController.class).obtenerPorId(id)).withSelfRel(),
+                linkTo(methodOn(UsuarioController.class).listar()).withRel("todos-los-usuarios"),
+                linkTo(methodOn(UsuarioController.class).eliminar(id)).withRel("eliminar"));
+        return ResponseEntity.ok(model);
     }
 
     @GetMapping
-    public ResponseEntity<List<UsuarioResponseDTO>> listar() {
-        return ResponseEntity.ok(usuarioService.listar());
+    public ResponseEntity<CollectionModel<EntityModel<UsuarioResponseDTO>>> listar() {
+        List<EntityModel<UsuarioResponseDTO>> usuarios = usuarioService.listar()
+                .stream()
+                .map(u -> EntityModel.of(u,
+                        linkTo(methodOn(UsuarioController.class).obtenerPorId(u.getId())).withSelfRel(),
+                        linkTo(methodOn(UsuarioController.class).eliminar(u.getId())).withRel("eliminar")
+                ))
+                .collect(Collectors.toList());
+        CollectionModel<EntityModel<UsuarioResponseDTO>> collection = CollectionModel.of(usuarios,
+                linkTo(methodOn(UsuarioController.class).listar()).withSelfRel());
+        return ResponseEntity.ok(collection);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UsuarioResponseDTO> actualizar(@PathVariable Long id,
+    public ResponseEntity<EntityModel<UsuarioResponseDTO>> actualizar(@PathVariable Long id,
                                                          @Valid @RequestBody UsuarioRequestDTO dto) {
-        return ResponseEntity.ok(usuarioService.actualizar(id, dto));
+        UsuarioResponseDTO usuario = usuarioService.actualizar(id, dto);
+        EntityModel<UsuarioResponseDTO> model = EntityModel.of(usuario,
+                linkTo(methodOn(UsuarioController.class).obtenerPorId(id)).withSelfRel(),
+                linkTo(methodOn(UsuarioController.class).listar()).withRel("todos-los-usuarios"));
+        return ResponseEntity.ok(model);
     }
 
     @DeleteMapping("/{id}")

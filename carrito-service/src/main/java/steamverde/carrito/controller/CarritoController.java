@@ -2,14 +2,19 @@ package steamverde.carrito.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import steamverde.carrito.dto.CarritoItemRequestDTO;
 import steamverde.carrito.model.CarritoItem;
 import steamverde.carrito.service.CarritoServiceImpl;
 
 import java.util.List;
+import java.util.stream.Collectors;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 
 @RestController// Define que esta clase funcionará como controlador REST
@@ -21,19 +26,32 @@ public class CarritoController {
 
     // Agregar un ítem al carrito
     @PostMapping// Maneja peticiones HTTP POST
-    public ResponseEntity<CarritoItem> agregar(@Valid @RequestBody CarritoItemRequestDTO dto) { // Recibe y valida los datos enviados desde el cliente
-        CarritoItem item = CarritoItem.builder()// Construye un objeto CarritoItem usando los datos del DTO
-                .usuarioId(dto.getUsuarioId())// Asigna el ID del usuario
-                .juegoId(dto.getJuegoId())// Asigna el ID del juego
-                .cantidad(dto.getCantidad()) // Asigna la cantidad de productos
+    public ResponseEntity<EntityModel<CarritoItem>> agregar(@Valid @RequestBody CarritoItemRequestDTO dto) {
+        CarritoItem item = CarritoItem.builder()
+                .usuarioId(dto.getUsuarioId())
+                .juegoId(dto.getJuegoId())
+                .cantidad(dto.getCantidad())
                 .build();
-        return ResponseEntity.status(HttpStatus.CREATED).body(carritoService.agregarAlCarrito(item));// Guarda el ítem en el carrito y retorna HTTP 201 CREATED
+        CarritoItem guardado = carritoService.agregarAlCarrito(item);
+        EntityModel<CarritoItem> model = EntityModel.of(guardado,
+                linkTo(methodOn(CarritoController.class).obtenerCarrito(guardado.getUsuarioId())).withRel("carrito-usuario"),
+                linkTo(methodOn(CarritoController.class).eliminar(guardado.getId())).withRel("eliminar"));
+        return ResponseEntity.status(HttpStatus.CREATED).body(model);
     }
 
     // Ver el carrito de un usuario
     @GetMapping("/usuario/{usuarioId}")
-    public ResponseEntity<List<CarritoItem>> obtenerCarrito(@PathVariable Long usuarioId) {
-        return ResponseEntity.ok(carritoService.obtenerCarrito(usuarioId));
+    public ResponseEntity<CollectionModel<EntityModel<CarritoItem>>> obtenerCarrito(@PathVariable Long usuarioId) {
+        List<EntityModel<CarritoItem>> items= carritoService.obtenerCarrito(usuarioId)
+                .stream()
+                .map(i -> EntityModel.of(i,
+                        linkTo(methodOn(CarritoController.class).eliminar(i.getId())).withRel("eliminar")
+                ))
+                .collect(Collectors.toList());
+        CollectionModel<EntityModel<CarritoItem>> collection = CollectionModel.of(items,
+                linkTo(methodOn(CarritoController.class).obtenerCarrito(usuarioId)).withSelfRel()
+        );
+        return ResponseEntity.ok(collection);
     }
 
     // Eliminar un ítem del carrito
